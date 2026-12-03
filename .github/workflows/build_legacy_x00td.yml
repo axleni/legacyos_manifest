@@ -52,7 +52,7 @@ jobs:
       - name: Repo sync (shallow dan single branch)
         run: |
           cd ~/android
-          repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags --optimized-fetch
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch
 
       - name: Hubungkan vendor/legacy ke device/asus/X00TD/lineage_X00TD.mk
         run: |
