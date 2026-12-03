@@ -8,25 +8,25 @@
 
   <!-- 1. Repositori identitas, tema, dan RRO overlay LegacyOS -->
   <project path="vendor/legacy"
-           name="USERNAME_ANDA/android_vendor_legacy"
+           name="axleni/android_vendor_legacy"
            remote="legacy-gh"
            revision="main" />
 
   <!-- 2. Device tree Asus Zenfone Max Pro M1 (X00TD / SDM636) -->
   <project path="device/asus/X00TD"
-           name="SUMBER_X00TD/android_device_asus_X00TD"
+           name="SonicBSV/android_device_asus_X00TD-4.19"
            remote="legacy-gh"
-           revision="lineage-21.0" />
+           revision="lineage-21.0-RetrofitDynParts" />
 
   <!-- 3. Proprietary vendor blobs untuk Asus X00TD -->
   <project path="vendor/asus/X00TD"
-           name="SUMBER_X00TD/android_vendor_asus_X00TD"
+           name="SonicBSV/proprietary_vendor_asus-4.19"
            remote="legacy-gh"
            revision="lineage-21.0" />
 
   <!-- 4. Kernel SDM636/SDM660 untuk X00TD -->
   <project path="kernel/asus/sdm660"
-           name="SUMBER_X00TD/android_kernel_asus_sdm660"
+           name="SonicBSV/android_kernel_asus_sdm660-4.19"
            remote="legacy-gh"
-           revision="lineage-21.0" />
+           revision="lineage-21.0-RetrofitDynParts" />
 </manifest>
