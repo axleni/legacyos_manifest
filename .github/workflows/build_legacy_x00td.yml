@@ -1,12 +1,12 @@
-name: Build LegacyOS Full ROM (X00TD)
+name: Build LegacyOS Android 17 (X00TD)
 
 on:
   workflow_dispatch:
     inputs:
       android_branch:
-        description: "Branch basis ROM AOSP/LineageOS (contoh: lineage-21.0)"
+        description: "Branch basis LineageOS (default: lineage-24.0 untuk Android 17)"
         required: true
-        default: "lineage-21.0"
+        default: "lineage-24.0"
       build_type:
         description: "Tipe build (userdebug atau user)"
         required: true
@@ -15,6 +15,7 @@ on:
 jobs:
   build_legacy_x00td:
     runs-on: ubuntu-24.04
+    timeout-minutes: 360
     permissions:
       contents: write
 
@@ -22,10 +23,15 @@ jobs:
       - name: Checkout repositori legacyos_manifest
         uses: actions/checkout@v4
 
-      - name: Bersihkan paket bawaan runner untuk menghemat ruang disk
+      - name: Maksimalkan ruang disk runner dan buat Swap 24GB
         run: |
           df -h
-          sudo rm -rf /usr/share/dotnet /etc/alexandria /usr/local/lib/android /opt/ghc /usr/local/share/boost /usr/local/bin/aliyun /usr/local/bin/azcopy
+          sudo rm -rf /usr/share/dotnet /etc/alexandria /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/local/bin/aliyun /usr/local/bin/azcopy
+          sudo apt-get clean
+          sudo fallocate -l 24G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
           df -h
 
       - name: Install dependensi build Android dan repo
@@ -37,7 +43,7 @@ jobs:
             libelf-dev liblz4-tool libsdl1.2-dev libssl-dev libxml2 libxml2-utils \
             lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev \
             python3 python3-pip
-          sudo curl -sSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
+          sudo curl -sSL https://googleapis.com -o /usr/local/bin/repo
           sudo chmod a+rx /usr/local/bin/repo
 
       - name: Repo init dan salin local_manifests
@@ -47,7 +53,7 @@ jobs:
           mkdir -p ~/android/.repo/local_manifests
           cp "${{ github.workspace }}/.repo/local_manifests/"*.xml ~/android/.repo/local_manifests/
           cd ~/android
-          repo init -u https://github.com/LineageOS/android.git -b "${{ github.event.inputs.android_branch }}" --depth=1
+          repo init -u https://github.com -b "${{ github.event.inputs.android_branch }}" --depth=1 --git-lfs
 
       - name: Repo sync (shallow dan single branch)
         run: |
@@ -59,24 +65,22 @@ jobs:
           cd ~/android
           MK_FILE="device/asus/X00TD/lineage_X00TD.mk"
           if [ ! -f "$MK_FILE" ]; then
-            echo "Error: $MK_FILE tidak ditemukan"
+            echo "Error: $MK_FILE tidak ditemukan!"
             exit 1
           fi
-          grep -q "vendor/legacy/config/common.mk" "$MK_FILE" || \
-            printf '\n$(call inherit-product, vendor/legacy/config/common.mk)\n' >> "$MK_FILE"
+          grep -q "vendor/legacy/config/Common.mk" "$MK_FILE" || \
+            printf '\n$(call inherit-product, vendor/legacy/config/Common.mk)\n' >> "$MK_FILE"
           grep -q "vendor/legacy/config/x00td.mk" "$MK_FILE" || \
             printf '$(call inherit-product, vendor/legacy/config/x00td.mk)\n' >> "$MK_FILE"
+          echo "=== Isi akhir $MK_FILE ==="
           tail -n 10 "$MK_FILE"
 
-      - name: Kompilasi Full ROM LegacyOS untuk X00TD
+      - name: Kompilasi Full ROM LegacyOS Android 17 untuk X00TD
         run: |
           cd ~/android
-          export USE_CCACHE=1
-          export CCACHE_DIR=~/ccache
-          ccache -M 15G
           source build/envsetup.sh
-          lunch "lineage_X00TD-${{ github.event.inputs.build_type }}"
-          mka bacon
+          breakfast X00TD "${{ github.event.inputs.build_type }}"
+          mka bacon -j$(nproc --all)
 
       - name: Bersihkan folder obj sebelum upload artefak rilis
         if: always()
@@ -87,9 +91,9 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: legacy-x00td-${{ github.run_number }}
-          name: LegacyOS Full ROM - Asus X00TD (#${{ github.run_number }})
+          tag_name: legacy-android17-x00td-${{ github.run_number }}
+          name: LegacyOS Android 17 - Asus X00TD (#${{ github.run_number }})
           files: |
-            ~/android/out/target/product/X00TD/lineage_X00TD-*.zip
+            ~/android/out/target/product/X00TD/lineage-*.zip
+            ~/android/out/target/product/X00TD/recovery.img
             ~/android/out/target/product/X00TD/boot.img
-            ~/android/out/target/product/X00TD/super_empty.img
