@@ -2,7 +2,7 @@
 <manifest>
   <!-- Remote tambahan bila repo sumber tidak memakai remote bawaan AOSP/LineageOS -->
   <remote name="legacy-gh"
-          fetch="https://github.com"
+          fetch="https://github.com/"
           clone-depth="1" />
 
   <!-- 1. Repositori identitas, tema, dan RRO overlay LegacyOS -->
@@ -17,7 +17,7 @@
            remote="legacy-gh"
            revision="lineage-24.0" />
   
-  <!-- 3. Device tree common SDM660 (Path dan username sudah diperbaiki) -->
+  <!-- 3. Device tree common SDM660 -->
   <project path="device/asus/sdm660-common"
            name="axleni/android_device_asus_sdm660-common"
            remote="legacy-gh"
@@ -34,4 +34,20 @@
            name="axleni/android_kernel_asus_sdm660"
            remote="legacy-gh"
            revision="lineage-24.0" />
+
+  <!-- 6. Hardware Abstraction Layer (HAL) Qualcomm SDM660 (Wajib karena .repo dihapus) -->
+  <project path="hardware/qcom-caf/sdm660/audio"
+           name="LineageOS/android_hardware_qcom_audio"
+           remote="legacy-gh"
+           revision="lineage-24.0-caf-sdm660" />
+
+  <project path="hardware/qcom-caf/sdm660/display"
+           name="LineageOS/android_hardware_qcom_display"
+           remote="legacy-gh"
+           revision="lineage-24.0-caf-sdm660" />
+
+  <project path="hardware/qcom-caf/sdm660/media"
+           name="LineageOS/android_hardware_qcom_media"
+           remote="legacy-gh"
+           revision="lineage-24.0-caf-sdm660" />
 </manifest>
