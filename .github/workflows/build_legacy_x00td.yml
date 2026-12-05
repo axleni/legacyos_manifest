@@ -55,7 +55,7 @@ jobs:
           fi
           cp "${{ github.workspace }}/"*.xml ~/android/.repo/local_manifests/ 2>/dev/null || true
           cd ~/android
-          repo init -u "${{ github.event.inputs.manifest_url }}" -b "${{ github.event.inputs.android_branch }}" --depth=1 --git-lfs
+          repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
 
       - name: Repo sync dan hapus folder .repo untuk hemat disk
         run: |
