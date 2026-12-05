@@ -54,7 +54,8 @@ jobs:
           mkdir -p ~/android/.repo/local_manifests
           cp "${{ github.workspace }}/.repo/local_manifests/"*.xml ~/android/.repo/local_manifests/
           cd ~/android
-          repo init -u https://github.com -b "${{ github.event.inputs.android_branch }}" --depth=1 --git-lfs
+          MANIFEST_URL="https://github.com"
+          repo init -u "$MANIFEST_URL" -b "${{ github.event.inputs.android_branch }}" --depth=1 --git-lfs
 
       - name: Repo sync dan hapus folder .repo untuk hemat disk
         run: |
