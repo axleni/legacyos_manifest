@@ -64,16 +64,16 @@ jobs:
           echo "=== Ukuran disk setelah hapus .repo ==="
           df -h
 
-      - name: Hubungkan vendor/legacy ke device/asus/X00TD/lineage_X00TD.mk
+      - name: Hubungkan vendor/legacy ke device/asus/X00TD/legacy_X00TD.mk
         run: |
           cd ~/android
-          MK_FILE="device/asus/X00TD/lineage_X00TD.mk"
+          MK_FILE="device/asus/X00TD/legacy_X00TD.mk"
           if [ ! -f "$MK_FILE" ]; then
             echo "Error: $MK_FILE tidak ditemukan!"
             exit 1
           fi
-          grep -q "vendor/legacy/config/Common.mk" "$MK_FILE" || \
-            printf '\n$(call inherit-product, vendor/legacy/config/Common.mk)\n' >> "$MK_FILE"
+          grep -q "vendor/legacy/config/common.mk" "$MK_FILE" || \
+            printf '\n$(call inherit-product, vendor/legacy/config/common.mk)\n' >> "$MK_FILE"
           grep -q "vendor/legacy/config/x00td.mk" "$MK_FILE" || \
             printf '$(call inherit-product, vendor/legacy/config/x00td.mk)\n' >> "$MK_FILE"
           echo "=== Isi akhir $MK_FILE ==="
@@ -98,6 +98,6 @@ jobs:
           tag_name: legacy-android17-x00td-${{ github.run_number }}
           name: LegacyOS Android 17 - Asus X00TD (#${{ github.run_number }})
           files: |
-            ~/android/out/target/product/X00TD/lineage-*.zip
+            ~/android/out/target/product/X00TD/LegacyOS-*.zip
             ~/android/out/target/product/X00TD/recovery.img
             ~/android/out/target/product/X00TD/boot.img
