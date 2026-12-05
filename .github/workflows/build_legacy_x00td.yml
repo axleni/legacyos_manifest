@@ -27,10 +27,13 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /etc/alexandria /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/local/bin/aliyun /usr/local/bin/azcopy
           sudo apt-get clean
+          sudo swapoff -a
+          sudo rm -f /swapfile
           sudo fallocate -l 16G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
+          free -h
           df -h
 
       - name: Install dependensi build Android dan repo
