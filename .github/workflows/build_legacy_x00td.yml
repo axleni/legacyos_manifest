@@ -23,12 +23,11 @@ jobs:
       - name: Checkout repositori legacyos_manifest
         uses: actions/checkout@v4
 
-      - name: Maksimalkan ruang disk runner dan buat Swap 24GB
+      - name: Maksimalkan ruang disk runner dan buat Swap 16GB
         run: |
-          df -h
           sudo rm -rf /usr/share/dotnet /etc/alexandria /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/local/bin/aliyun /usr/local/bin/azcopy
           sudo apt-get clean
-          sudo fallocate -l 24G /swapfile
+          sudo fallocate -l 16G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
@@ -55,10 +54,15 @@ jobs:
           cd ~/android
           repo init -u https://github.com -b "${{ github.event.inputs.android_branch }}" --depth=1 --git-lfs
 
-      - name: Repo sync (shallow dan single branch)
+      - name: Repo sync dan hapus folder .repo untuk hemat disk
         run: |
           cd ~/android
           repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch
+          echo "=== Ukuran disk sebelum hapus .repo ==="
+          df -h
+          rm -rf ~/android/.repo
+          echo "=== Ukuran disk setelah hapus .repo ==="
+          df -h
 
       - name: Hubungkan vendor/legacy ke device/asus/X00TD/lineage_X00TD.mk
         run: |
