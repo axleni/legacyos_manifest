@@ -2,7 +2,7 @@
 <manifest>
   <!-- Remote tambahan bila repo sumber tidak memakai remote bawaan AOSP/LineageOS -->
   <remote name="legacy-gh"
-          fetch="https://github.com/"
+          fetch="https://github.com"
           clone-depth="1" />
 
   <!-- 1. Repositori identitas, tema, dan RRO overlay LegacyOS -->
@@ -11,15 +11,15 @@
            remote="legacy-gh"
            revision="main" />
 
-  <!-- 2. Device tree Asus Zenfone Max Pro M1 (X00TD / SDM636) -->
+  <!-- 2. Device tree spesifik Asus Zenfone Max Pro M1 (X00TD) -->
   <project path="device/asus/X00TD"
-           name="axl/android_device_asus_X00TD"
+           name="axleni/android_device_asus_X00TD"
            remote="legacy-gh"
            revision="lineage-24.0" />
   
-  <!-- 3. Device tree Asus Zenfone Max Pro M1 (X00TD / SDM636) -->
-  <project path="device/asus/X00TD"
-           name="axl/android_device_asus_sdm660-common"
+  <!-- 3. Device tree common SDM660 (Path dan username sudah diperbaiki) -->
+  <project path="device/asus/sdm660-common"
+           name="axleni/android_device_asus_sdm660-common"
            remote="legacy-gh"
            revision="lineage-24.0" />
  
@@ -29,7 +29,7 @@
            remote="legacy-gh"
            revision="lineage-21.0" />
 
-  <!-- 5. Kernel SDM636/SDM660 untuk X00TD -->
+  <!-- 5. Kernel SDM636/SDM660 4.19 untuk X00TD -->
   <project path="kernel/asus/sdm660"
            name="axleni/android_kernel_asus_sdm660"
            remote="legacy-gh"
