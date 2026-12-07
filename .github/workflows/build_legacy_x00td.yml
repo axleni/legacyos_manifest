@@ -10,7 +10,7 @@ on:
       android_branch:
         description: "Branch manifest dasar (pastikan tersedia di manifest_url)"
         required: true
-        default: "lineage-21.0"
+        default: "lineage-24.0"
       build_type:
         description: "Tipe build (userdebug atau user)"
         required: true
