@@ -35,9 +35,5 @@
            remote="legacy-gh"
            revision="lineage-24.0" />
 
-  <!-- 6. Hardware Abstraction Layer (HAL) Qualcomm SDM660 (Wajib karena .repo dihapus) -->
-  <project path="hardware/qcom-caf/sdm660/media"
-           name="LineageOS/android_hardware_qcom_media"
-           remote="legacy-gh"
-           revision="lineage-24.0-caf-sdm660" />
+  
 </manifest>
