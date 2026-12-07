@@ -57,15 +57,30 @@ jobs:
           cd ~/android
           repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
 
-      - name: Repo sync dan hapus folder .repo untuk hemat disk
+      - name: Repo sync bertahap dan hemat disk
         run: |
           cd ~/android
+
+          echo "=== Tahap 1: Sync repo X00TD, common, vendor, kernel, dan legacy ==="
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch \
+            device/asus/X00TD \
+            device/asus/sdm660-common \
+            vendor/asus \
+            kernel/asus/sdm660 \
+            vendor/legacy
+          df -h
+
+          echo "=== Tahap 2: Sync sisa source tree ==="
           repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch
-          echo "=== Disk sebelum hapus .repo ==="
           df -h
+
+          echo "=== Hapus .repo untuk menghemat ruang disk ==="
           rm -rf ~/android/.repo
-          echo "=== Disk setelah hapus .repo ==="
           df -h
+
+          echo "=== 15 folder terberat sebelum kompilasi ==="
+          du -sh ~/android/* 2>/dev/null | sort -rh | head -n 15
+
 
       - name: Hubungkan vendor/legacy ke device tree X00TD
         run: |
