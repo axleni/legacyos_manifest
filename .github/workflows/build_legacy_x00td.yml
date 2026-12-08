@@ -90,7 +90,7 @@ jobs:
       - name: Hubungkan vendor/legacy ke device tree X00TD
         run: |
           cd ~/android
-          MK_FILE="device/asus/X00TD/lineage_X00TD.mk"
+          MK_FILE="device/asus/X00TD/legacy_X00TD.mk"
           if [ ! -f "$MK_FILE" ]; then
             echo "Error: $MK_FILE tidak ditemukan!"
             exit 1
