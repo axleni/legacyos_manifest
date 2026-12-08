@@ -62,30 +62,54 @@ jobs:
             --depth=1 \
             --git-lfs
 
-      - name: Repo sync bertahap dan hemat disk
+            - name: Repo sync bertahap dan hemat disk
         run: |
-          cd ~/android
+          set -e
 
           echo "=== Tahap 1: Sync repo X00TD, common, vendor, kernel, dan legacy ==="
+          mkdir -p ~/android/.repo/local_manifests
+          cp "${{ github.workspace }}/.repo/local_manifests/"*.xml ~/android/.repo/local_manifests/ 2>/dev/null || true
+          cp "${{ github.workspace }}/"*.xml ~/android/.repo/local_manifests/ 2>/dev/null || true
+
+          cd ~/android
+          repo init \
+            -u "${{ github.event.inputs.manifest_url }}" \
+            -b "${{ github.event.inputs.android_branch }}" \
+            --groups=default,-notdefault,-mips,-mips64,-x86,-x86_64,-darwin \
+            --depth=1 \
+            --git-lfs
+
           repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch \
             device/asus/X00TD \
             device/asus/sdm660-common \
             vendor/asus \
             kernel/asus/sdm660 \
             vendor/legacy
-          df -h
 
-          echo "=== Tahap 2: Sync sisa source tree ==="
-          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch
-          df -h
-
-          echo "=== Hapus .repo untuk menghemat ruang disk ==="
+          echo "=== Hapus .repo Tahap 1 sebelum sync kedua ==="
           rm -rf ~/android/.repo
           df -h
 
-          echo "=== 15 folder terberat sebelum kompilasi ==="
-          du -sh ~/android/* 2>/dev/null | sort -rh | head -n 15
+          echo "=== Tahap 2: Sync source utama di folder terpisah ==="
+          mkdir -p ~/android_core/.repo/local_manifests
+          cp "${{ github.workspace }}/.repo/local_manifests/"*.xml ~/android_core/.repo/local_manifests/ 2>/dev/null || true
+          cp "${{ github.workspace }}/"*.xml ~/android_core/.repo/local_manifests/ 2>/dev/null || true
 
+          cd ~/android_core
+          repo init \
+            -u "${{ github.event.inputs.manifest_url }}" \
+            -b "${{ github.event.inputs.android_branch }}" \
+            --groups=default,-notdefault,-mips,-mips64,-x86,-x86_64,-darwin \
+            --depth=1 \
+            --git-lfs
+
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags --optimized-fetch
+          rm -rf ~/android_core/.repo
+
+          echo "=== Gabungkan hasil sync ke ~/android ==="
+          cp -rn ~/android_core/* ~/android/ 2>/dev/null || true
+          rm -rf ~/android_core
+          df -h
 
       - name: Hubungkan vendor/legacy ke device tree X00TD
         run: |
