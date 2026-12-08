@@ -62,7 +62,7 @@ jobs:
             --depth=1 \
             --git-lfs
 
-            - name: Repo sync bertahap dan hemat disk
+      - name: Repo sync bertahap dan hemat disk
         run: |
           set -e
 
